@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thai Pet ID Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #eef1f7;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Sarabun', sans-serif;
+      padding: 2rem;
+    }
+
+    .page-title {
+      font-size: 0.85rem;
+      color: #888;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Card — credit card ratio 85.6×54mm → 856×540px */
+    .card {
+      width: 856px;
+      height: 540px;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.14);
+      border: 1px solid #d8dde8;
+      position: relative;
+    }
+
+    /* Thai flag stripe */
+    .flag-stripe {
+      height: 9px;
+      background: linear-gradient(to right,
+        #A51931 0%   , #A51931 14.3%,
+        #fff    14.3%, #fff    28.6%,
+        #2D4E8A 28.6%, #2D4E8A 71.4%,
+        #fff    71.4%, #fff    85.7%,
+        #A51931 85.7%, #A51931 100%
+      );
+    }
+
+    .card-body {
+      display: flex;
+      height: calc(100% - 9px);
+    }
+
+    /* ── LEFT PANEL ── */
+    .left-panel {
+      width: 230px;
+      padding: 18px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-right: 1px solid #ececec;
+      background: rgba(45,78,138,0.025);
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .paw { font-size: 2rem; display: block; margin-bottom: 3px; }
+
+    .kingdom {
+      font-size: 0.48rem;
+      color: #2D4E8A;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .title-th {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #111;
+      display: block;
+      margin-top: 3px;
+    }
+
+    .title-en {
+      font-size: 0.45rem;
+      color: #666;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 1px;
+    }
+
+    .photo-box {
+      width: 148px;
+      height: 184px;
+      border: 2px dashed #2D4E8A;
+      border-radius: 6px;
+      background: #f5f7ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .photo-box .icon { font-size: 2.4rem; opacity: 0.35; }
+
+    .photo-box .hint {
+      font-size: 0.48rem;
+      color: #aaa;
+      text-align: center;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .id-no {
+      text-align: center;
+    }
+
+    .id-no .label {
+      font-size: 0.44rem;
+      color: #888;
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .id-no .number {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #222;
+      letter-spacing: 0.18em;
+    }
+
+    /* ── RIGHT PANEL ── */
+    .right-panel {
+      flex: 1;
+      padding: 18px 26px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .field {
+      padding-bottom: 9px;
+      margin-bottom: 9px;
+      border-bottom: 1px solid #f2f2f2;
+    }
+
+    .field:last-child { border-bottom: none; margin-bottom: 0; }
+
+    .field .lbl-th {
+      font-size: 0.62rem;
+      font-weight: 600;
+      color: #444;
+      display: block;
+    }
+
+    .field .lbl-en {
+      font-size: 0.44rem;
+      color: #2D4E8A;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .field .val {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #111;
+    }
+
+    .field .val.empty {
+      color: #ccc;
+      font-style: italic;
+      font-size: 0.88rem;
+    }
+
+    /* ── BOTTOM BAR ── */
+    .bottom-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .barcode {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 32px;
+    }
+
+    .bar { background: #111; width: 2px; }
+
+    .disclaimer {
+      text-align: right;
+      line-height: 1.7;
+    }
+
+    .disclaimer .tag {
+      display: inline-block;
+      font-size: 0.44rem;
+      font-weight: 700;
+      color: #c0392b;
+      letter-spacing: 0.1em;
+      border: 1px solid #c0392b;
+      padding: 1px 5px;
+      border-radius: 3px;
+      margin-bottom: 3px;
+    }
+
+    .disclaimer .sub {
+      display: block;
+      font-size: 0.42rem;
+      color: #bbb;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+
+  <p class="page-title">🐾 Thai Pet ID Card — Parody Template</p>
+
+  <div class="card">
+    <div class="flag-stripe"></div>
+    <div class="card-body">
+
+      <!-- LEFT -->
+      <div class="left-panel">
+        <div class="card-header">
+          <span class="paw">🐾</span>
+          <span class="kingdom">Paw Kingdom of Thailand</span>
+          <span class="title-th">บัตรประจำตัวสัตว์เลี้ยง</span>
+          <span class="title-en">Pet Identification Card</span>
+        </div>
+
+        <div class="photo-box">
+          <span class="icon">🐶</span>
+          <span class="hint">วางรูปน้องตรงนี้<br/>Place pet photo here</span>
+        </div>
+
+        <div class="id-no">
+          <span class="label">เลขประจำตัว / ID No.</span>
+          <span class="number">X-XXXX-XXXXX-XX-X</span>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="right-panel">
+        <div>
+          <div class="field">
+            <span class="lbl-th">ชื่อ-นามสกุล</span>
+            <span class="lbl-en">Name</span>
+            <span class="val empty">Fluffy Lastname</span>
+          </div>
+
+          <div class="field">
+            <span class="lbl-th">สายพันธุ์</span>
+            <span class="lbl-en">Breed / Species</span>
+            <span class="val empty">Golden Retriever</span>
+          </div>
+
+          <div class="field">
+            <span class="lbl-th">วันเกิด</span>
+            <span class="lbl-en">Date of Birth</span>
+            <span class="val empty">1 Jan 2020</span>
+          </div>
+
+          <div class="field">
+            <span class="lbl-th">อาหารโปรด</span>
+            <span class="lbl-en">Favorite Food</span>
+            <span class="val empty">Everything on the table</span>
+          </div>
+
+          <div class="field">
+            <span class="lbl-th">ที่อยู่</span>
+            <span class="lbl-en">Address</span>
+            <span class="val empty">The Couch, Living Room</span>
+          </div>
+        </div>
+
+        <div class="bottom-bar">
+          <div class="barcode" id="barcode"></div>
+          <div class="disclaimer">
+            <span class="tag">PARODY · ล้อเลียน</span>
+            <span class="sub">ไม่ใช่เอกสารทางราชการ</span>
+            <span class="sub">NOT AN OFFICIAL DOCUMENT</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const barcode = document.getElementById('barcode');
+    [20,12,20,10,18,14,20,8,16,20,10,14,20,16,8,20,12,10,18,20,12,8,20,14,12,20,8,18,12,20].forEach(h => {
+      const b = document.createElement('div');
+      b.className = 'bar';
+      b.style.height = h + 'px';
+      barcode.appendChild(b);
+    });
+  </script>
+
+</body>
+</html>
